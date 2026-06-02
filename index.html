@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keerthana Gurunathan | Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#faf8f4;--surface:#fff;--ink:#1c1917;--muted:#78716c;
+  --accent:#c2410c;--accent2:#1e4e6b;--accent3:#15803d;
+  --border:#ece8e1;--tag-bg:#f1f5f9;--tag-txt:#1e4e6b;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65;overflow-x:hidden}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.in{opacity:1;transform:none}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(250,248,244,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;padding:0.7rem 2.5rem}
+.nav-logo{font-family:var(--serif);font-size:1.2rem;font-weight:700;color:var(--accent);letter-spacing:-0.5px}
+.nav-links{display:flex;gap:1.6rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:0.82rem;font-weight:500;transition:color 0.2s;position:relative}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--accent);transition:width 0.25s}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a:hover::after{width:100%}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 2rem}
+
+#hero{position:relative;padding:4rem 2rem 3rem;max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3rem;overflow:hidden}
+.hero-blob{position:absolute;top:-120px;right:-80px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(194,65,12,0.10),rgba(30,78,107,0.06));filter:blur(20px);z-index:0}
+#hero>*{position:relative;z-index:1}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:0.74rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:1.1rem}
+.hero-eyebrow::before{content:'';display:block;width:26px;height:2px;background:var(--accent)}
+h1{font-family:var(--serif);font-size:3.1rem;font-weight:700;line-height:1.05;letter-spacing:-1.5px;margin-bottom:1.1rem;color:var(--ink)}
+h1 em{font-style:italic;color:var(--accent2)}
+.hero-bio{color:var(--muted);font-size:0.95rem;font-weight:400;margin-bottom:1.25rem;max-width:46ch}
+.hero-badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.5rem}
+.hero-badge{background:var(--surface);color:var(--tag-txt);font-size:0.72rem;font-weight:500;padding:5px 12px;border-radius:20px;border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,0.03)}
+.hero-cta{display:flex;gap:0.8rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:0.6rem 1.35rem;border-radius:8px;font-size:0.85rem;font-weight:500;text-decoration:none;transition:all 0.25s;border:none;cursor:pointer}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(194,65,12,0.25)}
+.btn-primary:hover{background:#9a330a;transform:translateY(-2px);box-shadow:0 6px 20px rgba(194,65,12,0.32)}
+.btn-outline{border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.btn-outline:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.avatar-ring{width:210px;height:210px;border-radius:50%;background:conic-gradient(from 180deg,var(--accent),var(--accent2),var(--accent3),var(--accent));padding:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar-inner{width:100%;height:100%;border-radius:50%;background:#15303f;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:3.6rem;font-weight:700;color:#fff;animation:spin 14s linear infinite reverse}
+
+.stats-row{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.3rem 2rem;display:flex;justify-content:center;flex-wrap:wrap;gap:0}
+.stat-item{text-align:center;padding:0.3rem 2.4rem;border-right:1px solid var(--border)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:var(--serif);font-size:1.9rem;font-weight:700;color:var(--accent);line-height:1}
+.stat-lbl{font-size:0.68rem;color:var(--muted);font-weight:500;letter-spacing:0.06em;text-transform:uppercase;margin-top:4px}
+
+.sec{padding:3rem 0}
+.sec-alt{background:var(--surface);padding:3rem 0}
+.sec-label{font-size:0.7rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:9px;margin-bottom:0.4rem}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border);max-width:60px}
+h2{font-family:var(--serif);font-size:2.1rem;font-weight:700;line-height:1.15;margin-bottom:1.6rem;color:var(--ink);letter-spacing:-0.5px}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.skill-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1.2rem;transition:transform 0.25s,box-shadow 0.25s}
+.skill-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,0.07)}
+.skill-icon{font-size:1.35rem;margin-bottom:0.55rem}
+.skill-card h3{font-size:0.74rem;font-weight:600;color:var(--muted);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.5rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{background:var(--tag-bg);color:var(--tag-txt);font-size:0.7rem;font-weight:500;padding:3px 9px;border-radius:20px}
+
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.3rem}
+.project-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem;display:flex;flex-direction:column;gap:0.65rem;transition:transform 0.25s,box-shadow 0.25s;position:relative;overflow:hidden}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
+.project-card:nth-child(2)::before{background:var(--accent2)}
+.project-card:nth-child(3)::before{background:var(--accent3)}
+.project-card:nth-child(4)::before{background:#7c5cbf}
+.project-card:nth-child(5)::before{background:#c8873a}
+.project-card:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(0,0,0,0.1)}
+.project-domain{font-size:0.67rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+.project-card h3{font-family:var(--serif);font-size:1.2rem;font-weight:600;line-height:1.25;color:var(--ink)}
+.project-highlights{list-style:none;display:flex;flex-direction:column;gap:4px}
+.project-highlights li{font-size:0.78rem;color:var(--ink);display:flex;gap:7px}
+.project-highlights li::before{content:'→';color:var(--accent);font-weight:700;flex-shrink:0}
+.project-stack{display:flex;flex-wrap:wrap;gap:5px}
+.proj-link{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:0.77rem;font-weight:500;color:var(--accent2);text-decoration:none;transition:gap 0.2s}
+.proj-link:hover{gap:10px}
+
+.edu-timeline{display:flex;flex-direction:column}
+.edu-item{display:grid;grid-template-columns:130px 1fr;gap:0 1.5rem;padding:1.15rem 0;border-bottom:1px solid var(--border);transition:padding-left 0.25s}
+.edu-item:last-child{border-bottom:none}
+.edu-item:hover{padding-left:8px}
+.edu-year{font-size:0.78rem;font-weight:500;color:var(--muted);padding-top:3px}
+.edu-body h3{font-size:0.96rem;font-weight:600;color:var(--ink)}
+.edu-body p{font-size:0.82rem;color:var(--muted)}
+.edu-badge{display:inline-block;margin-top:4px;background:#eef7f0;color:#15803d;font-size:0.7rem;font-weight:500;padding:2px 9px;border-radius:20px}
+.pub-box{margin-top:1.6rem;padding:1.4rem;background:linear-gradient(135deg,var(--bg),#f4eee6);border:1px solid var(--border);border-radius:12px;position:relative;overflow:hidden}
+.pub-box::after{content:'\f02d';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;right:-10px;bottom:-20px;font-size:5rem;color:rgba(194,65,12,0.06)}
+.pub-label{font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.4rem}
+.pub-box h3{font-family:var(--serif);font-size:1rem;margin-bottom:0.25rem;color:var(--ink)}
+.pub-box p{font-size:0.8rem;color:var(--muted)}
+.pub-link{font-size:0.77rem;color:var(--accent2);text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-top:0.5rem;font-weight:500}
+
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.cert-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1.1rem;display:flex;gap:0.85rem;align-items:flex-start;transition:transform 0.25s}
+.cert-card:hover{transform:translateY(-3px)}
+.cert-icon{width:40px;height:40px;border-radius:9px;background:var(--tag-bg);display:flex;align-items:center;justify-content:center;color:var(--accent2);font-size:1.1rem;flex-shrink:0}
+.cert-card h3{font-size:0.86rem;font-weight:600;color:var(--ink);margin-bottom:2px}
+.cert-card p{font-size:0.75rem;color:var(--muted)}
+.soft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:0.8rem;margin-top:1.6rem}
+.soft-card{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:1rem;text-align:center;transition:transform 0.25s,box-shadow 0.25s}
+.soft-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.06)}
+.soft-icon{font-size:1.4rem;margin-bottom:0.4rem}
+.soft-card p{font-size:0.78rem;font-weight:500;color:var(--ink)}
+
+.avail-badge{display:inline-flex;align-items:center;gap:7px;background:#eef7f0;color:#15803d;font-size:0.78rem;font-weight:500;padding:6px 14px;border-radius:20px;margin-bottom:1.1rem;border:1px solid #b6dfc4}
+.avail-dot{width:8px;height:8px;border-radius:50%;background:#15803d;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(21,128,61,0.4)}70%{box-shadow:0 0 0 8px rgba(21,128,61,0)}100%{box-shadow:0 0 0 0 rgba(21,128,61,0)}}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:1.4rem}
+.contact-link{display:inline-flex;align-items:center;gap:9px;padding:0.65rem 1.3rem;border:1.5px solid var(--border);border-radius:8px;text-decoration:none;color:var(--ink);font-size:0.82rem;font-weight:500;background:var(--surface);transition:all 0.25s}
+.contact-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+footer{text-align:center;padding:1.5rem 2rem;border-top:1px solid var(--border);color:var(--muted);font-size:0.76rem}
+
+@media(max-width:760px){
+  nav{padding:0.6rem 1.2rem}.nav-links{gap:1rem}
+  #hero{grid-template-columns:1fr;gap:1.5rem;padding:2.5rem 1.2rem;text-align:center}
+  .avatar-ring{order:-1;width:140px;height:140px;margin:0 auto}.avatar-inner{font-size:2.4rem}
+  .hero-eyebrow{justify-content:center}.hero-badges{justify-content:center}.hero-cta{justify-content:center}
+  .hero-bio{margin-left:auto;margin-right:auto}
+  h1{font-size:2.4rem}
+  .stat-item{padding:0.3rem 1.3rem}
+  .wrap{padding:0 1.2rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">KG</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">More</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div id="hero">
+  <div class="hero-blob"></div>
+  <div id="about">
+    <div class="hero-eyebrow">Aspiring Data Analyst · Chennai, India</div>
+    <h1>Keerthana<br><em>Gurunathan</em></h1>
+    <p class="hero-bio">MSc Mathematics graduate with a Diploma in Data Science. I turn raw data into actionable insights using Python, SQL, Power BI, and Tableau — a published researcher and educator turned data professional.</p>
+    <div class="hero-badges">
+      <span class="hero-badge">Python · SQL · Power BI</span>
+      <span class="hero-badge">Tableau · Excel · ML</span>
+      <span class="hero-badge">IOP Research Published</span>
+      <span class="hero-badge">5+ End-to-End Projects</span>
+    </div>
+    <div class="hero-cta">
+      <a href="https://github.com/Keetna-github" class="btn btn-primary" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+      <a href="https://linkedin.com/in/keerthana-gurunathan" class="btn btn-outline" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    </div>
+  </div>
+  <div class="avatar-ring"><div class="avatar-inner">KG</div></div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-item"><div class="stat-num" data-count="5" data-suffix="+">0</div><div class="stat-lbl">Projects</div></div>
+  <div class="stat-item"><div class="stat-num" data-count="8.5">0</div><div class="stat-lbl">MSc CGPA</div></div>
+  <div class="stat-item"><div class="stat-num" data-count="8.7">0</div><div class="stat-lbl">B.Ed CGPA</div></div>
+  <div class="stat-item"><div class="stat-num" data-count="1">0</div><div class="stat-lbl">Publication</div></div>
+  <div class="stat-item"><div class="stat-num" data-count="4">0</div><div class="stat-lbl">Tools</div></div>
+</div>
+
+<div class="sec-alt" id="skills">
+<div class="wrap reveal">
+  <div class="sec-label">What I work with</div>
+  <h2>Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-icon">🐍</div><h3>Programming & ML</h3><div class="skill-tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span></div></div>
+    <div class="skill-card"><div class="skill-icon">🗄️</div><h3>Databases</h3><div class="skill-tags"><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">Joins</span><span class="tag">Window Functions</span><span class="tag">Stored Procedures</span></div></div>
+    <div class="skill-card"><div class="skill-icon">📊</div><h3>Visualization</h3><div class="skill-tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Tableau</span><span class="tag">KPI Dashboards</span></div></div>
+    <div class="skill-card"><div class="skill-icon">📈</div><h3>Excel & Analysis</h3><div class="skill-tags"><span class="tag">Pivot Tables</span><span class="tag">VLOOKUP</span><span class="tag">INDEX MATCH</span><span class="tag">Power Query</span></div></div>
+    <div class="skill-card"><div class="skill-icon">🤖</div><h3>Machine Learning</h3><div class="skill-tags"><span class="tag">Logistic Regression</span><span class="tag">Random Forest</span><span class="tag">K-Means</span></div></div>
+    <div class="skill-card"><div class="skill-icon">🌐</div><h3>Testing & Web</h3><div class="skill-tags"><span class="tag">Selenium</span><span class="tag">Java</span><span class="tag">TestNG</span><span class="tag">HTML/CSS</span><span class="tag">Django</span></div></div>
+  </div>
+</div>
+</div>
+
+<div class="sec" id="projects">
+<div class="wrap reveal">
+  <div class="sec-label">What I've built</div>
+  <h2>Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-domain">E-commerce · Machine Learning</div>
+      <h3>Customer Churn Prediction</h3>
+      <ul class="project-highlights">
+        <li>99,441 Olist records across 5 merged datasets</li>
+        <li>Random Forest: 60.1% accuracy, AUC 0.65</li>
+        <li>Total spend identified as strongest churn predictor</li>
+      </ul>
+      <div class="project-stack"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Pandas</span></div>
+      <a href="https://github.com/Keetna-github" class="proj-link" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+    </div>
+    <div class="project-card">
+      <div class="project-domain">Healthcare · EDA</div>
+      <h3>Healthcare EDA Analysis</h3>
+      <ul class="project-highlights">
+        <li>55,500 patient records, 6 visualizations</li>
+        <li>Arthritis top condition (9,308 cases)</li>
+        <li>August = peak admission month (4,832 patients)</li>
+      </ul>
+      <div class="project-stack"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span></div>
+      <a href="https://github.com/Keetna-github" class="proj-link" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+    </div>
+    <div class="project-card">
+      <div class="project-domain">E-commerce · SQL</div>
+      <h3>E-commerce SQL Analysis</h3>
+      <ul class="project-highlights">
+        <li>4-table DB, 99,000+ records, 18 advanced queries</li>
+        <li>$15.4M revenue · 99.99% delivery rate uncovered</li>
+        <li>JOINs, Views, Window Functions, Stored Procedures</li>
+      </ul>
+      <div class="project-stack"><span class="tag">MySQL</span><span class="tag">SQL</span><span class="tag">MySQL Workbench</span></div>
+      <a href="https://github.com/Keetna-github" class="proj-link" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+    </div>
+    <div class="project-card">
+      <div class="project-domain">HR · Excel</div>
+      <h3>HR Analytics Dashboard</h3>
+      <ul class="project-highlights">
+        <li>1,470 IBM HR records, 15+ Excel functions</li>
+        <li>16.12% attrition; Sales dept highest at 20.6%</li>
+        <li>Interactive dashboard for workforce planning</li>
+      </ul>
+      <div class="project-stack"><span class="tag">Excel</span><span class="tag">Pivot Tables</span><span class="tag">VLOOKUP</span></div>
+      <a href="https://github.com/Keetna-github" class="proj-link" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+    </div>
+    <div class="project-card">
+      <div class="project-domain">Retail · Power BI</div>
+      <h3>Superstore Sales Dashboard</h3>
+      <ul class="project-highlights">
+        <li>9,994 records · 5-page Power BI report</li>
+        <li>Technology = highest profit category</li>
+        <li>December peak — marketing optimization insight</li>
+      </ul>
+      <div class="project-stack"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span></div>
+      <a href="https://github.com/Keetna-github" class="proj-link" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="sec-alt" id="education">
+<div class="wrap reveal">
+  <div class="sec-label">Academic background</div>
+  <h2>Education</h2>
+  <div class="edu-timeline">
+    <div class="edu-item">
+      <div class="edu-year">2023 – 2024</div>
+      <div class="edu-body"><h3>Diploma in Data Science</h3><p>Besant Technologies, Velachery, Chennai</p><p style="font-size:0.76rem;color:var(--muted);margin-top:2px;">Python · SQL · Excel · Power BI · Tableau · ML</p></div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2020 – 2022</div>
+      <div class="edu-body"><h3>Bachelor of Education (B.Ed) — Mathematics</h3><p>Tamil Nadu Teachers Education University (TNTEU), Chennai</p><span class="edu-badge">CGPA 8.7 / 10.0</span></div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2018 – 2020</div>
+      <div class="edu-body"><h3>Master of Science — Mathematics</h3><p>SRM University, Chennai</p><span class="edu-badge">CGPA 8.5 / 10.0</span></div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2015 – 2018</div>
+      <div class="edu-body"><h3>Bachelor of Science — Mathematics</h3><p>Madras Christian College, Chennai</p><span class="edu-badge">CGPA 7.0 / 10.0</span></div>
+    </div>
+  </div>
+  <div class="pub-box">
+    <div class="pub-label">Research Publication</div>
+    <h3>Interval VAM & MODI Optimization for Integer Interval Transportation Problems</h3>
+    <p>IOP Journal of Physics: Conference Series, Vol. 1377 (2019) · PMTIA 2019, SRM University</p>
+    <p style="margin-top:2px;">Achieved sharper result [156.25, 158.25] vs existing [120, 195]</p>
+    <a href="https://iopscience.iop.org/article/10.1088/1742-6596/1377/1/012043/pdf" target="_blank" class="pub-link"><i class="fas fa-external-link-alt"></i> View Paper</a>
+  </div>
+</div>
+</div>
+
+<div class="sec" id="certifications">
+<div class="wrap reveal">
+  <div class="sec-label">Credentials</div>
+  <h2>Certifications</h2>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-icon"><i class="fab fa-java"></i></div>
+      <div><h3>Java with Selenium Testing</h3><p>Feb – May 2023 · Selenium WebDriver, TestNG, Maven, POM</p></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon"><i class="fas fa-database"></i></div>
+      <div><h3>Data Science Diploma</h3><p>Besant Technologies, Chennai · 2023–2024</p></div>
+    </div>
+  </div>
+  <div class="sec-label" style="margin-top:2rem;">Soft skills</div>
+  <div class="soft-grid">
+    <div class="soft-card"><div class="soft-icon">🔍</div><p>Analytical Thinking</p></div>
+    <div class="soft-card"><div class="soft-icon">📖</div><p>Data Storytelling</p></div>
+    <div class="soft-card"><div class="soft-icon">🎓</div><p>Teaching & Communication</p></div>
+    <div class="soft-card"><div class="soft-icon">⚡</div><p>Fast Learner</p></div>
+    <div class="soft-card"><div class="soft-icon">🤝</div><p>Team Collaboration</p></div>
+    <div class="soft-card"><div class="soft-icon">🧮</div><p>Mathematical Reasoning</p></div>
+  </div>
+</div>
+</div>
+
+<div class="sec-alt" id="contact">
+<div class="wrap reveal" style="text-align:center;">
+  <div class="sec-label" style="justify-content:center;">Get in touch</div>
+  <h2>Let's Connect</h2>
+  <div class="avail-badge"><div class="avail-dot"></div> Open to work — Entry-level Data Analyst roles</div>
+  <p style="color:var(--muted);font-size:0.88rem;">Based in Chennai · Available immediately · Open to remote & hybrid</p>
+  <div class="contact-links">
+    <a href="mailto:keerthanagurunathan.98@gmail.com" class="contact-link"><i class="fas fa-envelope"></i> keerthanagurunathan.98@gmail.com</a>
+    <a href="https://linkedin.com/in/keerthana-gurunathan" target="_blank" class="contact-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    <a href="https://github.com/Keetna-github" target="_blank" class="contact-link"><i class="fab fa-github"></i> GitHub</a>
+    <a href="tel:+919597297556" class="contact-link"><i class="fas fa-phone"></i> +91 95972 97556</a>
+  </div>
+</div>
+</div>
+
+<footer>© 2025 Keerthana Gurunathan · Data Analyst · Chennai, India</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  function showAll(){els.forEach(function(el){el.classList.add('in')});}
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}});
+    },{threshold:0.05,rootMargin:'0px 0px -5% 0px'});
+    els.forEach(function(el){obs.observe(el)});
+    setTimeout(showAll,1200);
+  } else { showAll(); }
+
+  function animateCount(el){
+    var target=parseFloat(el.dataset.count);
+    var suffix=el.dataset.suffix||'';
+    var isDecimal=target%1!==0;
+    var cur=0,step=target/40;
+    var t=setInterval(function(){
+      cur+=step;
+      if(cur>=target){cur=target;clearInterval(t)}
+      el.textContent=(isDecimal?cur.toFixed(1):Math.floor(cur))+suffix;
+    },25);
+  }
+  var nums=document.querySelectorAll('.stat-num');
+  if('IntersectionObserver' in window){
+    var sObs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){animateCount(e.target);sObs.unobserve(e.target)}});
+    },{threshold:0.4});
+    nums.forEach(function(el){sObs.observe(el)});
+    setTimeout(function(){nums.forEach(function(el){if(el.textContent==='0')animateCount(el)})},1200);
+  } else { nums.forEach(animateCount); }
+})();
+</script>
+
+</body>
+</html>
